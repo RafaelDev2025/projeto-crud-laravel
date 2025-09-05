@@ -9,99 +9,85 @@
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
-                    <form action="{{ route('pessoas.store') }}" method="POST" class="space-y-6">
+                    <form action="{{ route('pessoas.store') }}" method="POST" class="p-4 border rounded bg-light">
                         @csrf
 
-                        <div>
-                            <label for="nome" class="block text-sm font-medium text-gray-700">Nome</label>
-                            <input type="text" name="nome" id="nome" required value="{{ old('nome') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
+                        <div class="form-row">
+                            <div class="form-group col-md-3">
+                                <label for="nome">Nome</label>
+                                <input type="text" name="nome" id="nome" value="{{ old('nome') }}" required
+                                    class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="idade">Idade</label>
+                                <input type="number" name="idade" id="idade" value="{{ old('idade') }}" required
+                                    class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="sexo">Sexo</label>
+                                <select name="sexo" id="sexo" required class="form-control">
+                                    <option disabled {{ old('sexo') ? '' : 'selected' }}>Selecione</option>
+                                    <option value="m" {{ old('sexo') == 'm' ? 'selected' : '' }}>Masculino</option>
+                                    <option value="f" {{ old('sexo') == 'f' ? 'selected' : '' }}>Feminino</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="cidade">Cidade</label>
+                                <input type="text" name="cidade" id="cidade" value="{{ old('cidade') }}" required
+                                    class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="estado">Estado</label>
+                                <select name="estado" id="estado" required class="form-control">
+                                    <option disabled {{ old('estado') ? '' : 'selected' }}>Selecione</option>
+                                    @foreach (['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'] as $uf)
+                                        <option value="{{ $uf }}"
+                                            {{ old('estado') == $uf ? 'selected' : '' }}>{{ $uf }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="cor">Cor</label>
+                                <select name="cor" id="cor" required class="form-control">
+                                    <option disabled {{ old('cor') ? '' : 'selected' }}>Selecione</option>
+                                    @foreach (['branco', 'preto', 'pardo', 'amarelo', 'indigena', 'outra'] as $cor)
+                                        <option value="{{ $cor }}"
+                                            {{ old('cor') == $cor ? 'selected' : '' }}>{{ ucfirst($cor) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="cpf">CPF</label>
+                                <input type="text" name="cpf" id="cpf" value="{{ old('cpf') }}"
+                                    placeholder="000.000.000-00" required class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="rg">RG</label>
+                                <input type="text" name="rg" id="rg" value="{{ old('rg') }}"
+                                    placeholder="00.000.000-0" required class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="altura">Altura (m)</label>
+                                <input type="text" name="altura" id="altura" value="{{ old('altura') }}"
+                                    placeholder="1,75" required class="form-control">
+                            </div>
+
+                            <div class="form-group col-md-1">
+                                <label for="peso">Peso (kg)</label>
+                                <input type="text" name="peso" id="peso" value="{{ old('peso') }}"
+                                    placeholder="85" required class="form-control">
+                            </div>
                         </div>
 
-                        <div>
-                            <label for="idade" class="block text-sm font-medium text-gray-700">Idade</label>
-                            <input type="number" name="idade" id="idade" required value="{{ old('idade') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                        </div>
-
-                        <div>
-                            <label for="sexo" class="block text-sm font-medium text-gray-700">Sexo</label>
-                            <select name="sexo" id="sexo" required
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                                <option disabled {{ old('sexo') ? '' : 'selected' }}>Selecione uma opção:</option>
-                                <option value="m" {{ old('sexo') == 'm' ? 'selected' : '' }}>Masculino</option>
-                                <option value="f" {{ old('sexo') == 'f' ? 'selected' : '' }}>Feminino</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="cidade" class="block text-sm font-medium text-gray-700">Cidade</label>
-                            <input type="text" name="cidade" id="cidade" required value="{{ old('cidade') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                        </div>
-
-                        <div>
-                            <label for="estado" class="block text-sm font-medium text-gray-700">Estado</label>
-                            <select name="estado" id="estado" required
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                                <option disabled {{ old('estado') ? '' : 'selected' }}>Selecione uma opção:</option>
-                                @foreach (['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'] as $uf)
-                                    <option value="{{ $uf }}" {{ old('estado') == $uf ? 'selected' : '' }}>
-                                        {{ $uf }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="cor" class="block text-sm font-medium text-gray-700">Cor</label>
-                            <select name="cor" id="cor" required
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                                <option disabled {{ old('cor') ? '' : 'selected' }}>Selecione uma opção:</option>
-                                <option value="branco" {{ old('cor') == 'branco' ? 'selected' : '' }}>Branco</option>
-                                <option value="preto" {{ old('cor') == 'preto' ? 'selected' : '' }}>Preto</option>
-                                <option value="pardo" {{ old('cor') == 'pardo' ? 'selected' : '' }}>Pardo</option>
-                                <option value="amarelo" {{ old('cor') == 'amarelo' ? 'selected' : '' }}>Amarelo
-                                </option>
-                                <option value="indigena" {{ old('cor') == 'indigena' ? 'selected' : '' }}>Indígena
-                                </option>
-                                <option value="outra" {{ old('cor') == 'outra' ? 'selected' : '' }}>Outra</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label for="cpf" class="block text-sm font-medium text-gray-700">CPF</label>
-                            <input type="text" name="cpf" id="cpf" required value="{{ old('cpf') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                                placeholder="000.000.000-00">
-                        </div>
-
-                        <div>
-                            <label for="rg" class="block text-sm font-medium text-gray-700">RG</label>
-                            <input type="text" name="rg" id="rg" required value="{{ old('rg') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
-                                placeholder="00.000.000-0">
-                        </div>
-
-                        <div>
-                            <label for="altura" class="block text-sm font-medium text-gray-700">Altura (m)</label>
-                            <input type="text" name="altura" id="altura" placeholder="1,75" required
-                                value="{{ old('altura') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                        </div>
-
-                        <div>
-                            <label for="peso" class="block text-sm font-medium text-gray-700">Peso (kg)</label>
-                            <input type="text" name="peso" id="peso" placeholder="85" required
-                                value="{{ old('peso') }}"
-                                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm">
-                        </div>
-
-                        <div class="col-12 mt-3">
-                            <button type="submit"
-                                class="w-full py-2 px-4 bg-indigo-600 text-white font-semibold rounded-md shadow hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                                Cadastrar
-                            </button>
-                        </div>
+                        <button type="submit" class="btn btn-primary btn-block mt-3">Cadastrar</button>
                     </form>
                 </div>
             </div>
@@ -236,4 +222,8 @@
             setTimeout(closeCards, 5000);
         });
     </script>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </x-app-layout>
