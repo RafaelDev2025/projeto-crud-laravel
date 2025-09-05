@@ -115,6 +115,7 @@
                 </div>
             </div>
         @endif
+        <x-tabela :pessoas="$pessoas" />
     </div>
     <script>
         const idadeInput = document.getElementById('idade');

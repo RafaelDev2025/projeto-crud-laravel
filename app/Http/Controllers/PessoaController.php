@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePessoaRequest;
 use App\Services\PessoaService;
-use Illuminate\Http\JsonResponse;
 
 class PessoaController extends Controller
 {
@@ -15,16 +14,12 @@ class PessoaController extends Controller
         $this->service = $service;
     }
 
-    // public function store(StorePessoaRequest $request): JsonResponse
-    // {
-    //     $pessoa = $this->service->store($request->validated());
+    public function index()
+    {
+        $pessoas = $this->service->buscar();
 
-    //     return response()->json([
-    //         // 'success' => true,
-    //         'message' => 'Pessoa cadastrada com sucesso!',
-    //         // 'data' => $pessoa
-    //     ]);
-    // }
+        return view('dashboard', compact('pessoas'));
+    }
 
     public function store(StorePessoaRequest $request)
     {

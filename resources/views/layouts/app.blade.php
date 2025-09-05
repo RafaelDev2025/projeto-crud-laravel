@@ -30,7 +30,6 @@
         <!-- Page Content -->
         <main>
             {{ $slot }}
-            @include('components.tabela')
         </main>
     </div>
 </body>
