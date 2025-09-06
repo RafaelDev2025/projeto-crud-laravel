@@ -1,5 +1,4 @@
-<div class="pl-5 pr-5">
-    <h4 class="mb-3">Lista de Pessoas</h4>
+<div>
     @props(['pessoas'])
 
     <div class="pl-5 pr-5 mt-4">
