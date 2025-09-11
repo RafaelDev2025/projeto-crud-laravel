@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('pessoas', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('tenant_id');
+            $table->index('tenant_id');
             $table->string('nome');
             $table->integer('idade');
             $table->enum('sexo', ['m', 'f']);
