@@ -92,20 +92,18 @@
                 </div>
             </div>
         </div>
-        {{-- Card de sucesso --}}
         @if (session('success'))
             <div
-                class="alert-card fixed inset-0 flex items-center justify-center z-50 opacity-100 transition-opacity duration-1000">
-                <div class="bg-green-500 shadow-lg rounded-lg p-6 w-96 text-center border border-green-700">
-                    <p class="text-white font-semibold">{{ session('success') }}</p>
-                </div>
+                class="alert-card alert alert-success fixed top-5 right-5 p-4 rounded shadow-lg transition-all duration-1000 opacity-100 text-center">
+                {{ session('success') }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Fechar">
+                    <span aria-hidden="true">&times;</span>
+                </button>
             </div>
         @endif
-
-        {{-- Card de erro --}}
         @if ($errors->any())
             <div
-                class="alert-card fixed inset-0 flex items-center justify-center z-50 opacity-100 transition-opacity duration-1000">
+                class="alert-card fixed top-5 right-5 flex items-center justify-center z-50 opacity-100 transition-all duration-1000">
                 <div class="bg-red-600 shadow-lg rounded-lg p-6 w-96 text-center border border-red-700">
                     <ul class="text-white font-semibold">
                         @foreach ($errors->all() as $error)
@@ -200,25 +198,13 @@
         });
     </script>
     <script>
-        function closeCard() {
-            const card = document.getElementById('successCard');
-            card.style.opacity = '0';
-            setTimeout(() => card.remove(), 1000); // remove após transição
-        }
-
-        // Auto-fechar após 5 segundos
-        setTimeout(() => closeCard(), 5000);
-    </script>
-    <script>
         function closeCards() {
             document.querySelectorAll('.alert-card').forEach(card => {
-                // Adiciona fade + slide para cima
                 card.classList.add('opacity-0', '-translate-y-4');
-                setTimeout(() => card.remove(), 1000); // remove após 1s
+                setTimeout(() => card.remove(), 1000);
             });
         }
 
-        // Fecha os cards automaticamente após 5 segundos
         window.addEventListener('DOMContentLoaded', () => {
             setTimeout(closeCards, 5000);
         });

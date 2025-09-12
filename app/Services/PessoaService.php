@@ -13,13 +13,18 @@ class PessoaService
         $this->repository = $repository;
     }
 
-    public function buscar()
+    public function buscar(?string $cpf = null)
     {
-        return $this->repository->getAll();
+        return $this->repository->getAll($cpf);
     }
 
     public function store(array $data)
     {
         return $this->repository->create($data);
+    }
+
+    public function delete(int $id): void
+    {
+        $this->repository->deleteById($id);
     }
 }

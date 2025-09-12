@@ -4,17 +4,6 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PessoaController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
-
 Route::get('/', function () {
     return redirect()->route('login');
 });
@@ -28,7 +17,7 @@ Route::middleware(['auth', 'verified', 'tenant'])->group(function () {
 
     Route::get('/pessoas', [PessoaController::class, 'index'])->name('pessoas.index');
     Route::post('/pessoas', [PessoaController::class, 'store'])->name('pessoas.store');
-    Route::delete('/pessoas/{pessoa}', [PessoaController::class, 'destroy'])->name('pessoas.destroy');
+    Route::delete('/pessoas/{id}', [PessoaController::class, 'destroy'])->name('pessoas.destroy');
 });
 
 

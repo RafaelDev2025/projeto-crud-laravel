@@ -1,8 +1,25 @@
 <div>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     @props(['pessoas'])
 
     <div class="pl-5 pr-5 mt-4">
-        <h4 class="mb-3">Lista de Pessoas</h4>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Lista de Pessoas</h4>
+
+            <form action="{{ route('pessoas.index') }}" method="GET" class="col-md-4">
+                <div class="input-group">
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control"
+                        placeholder="Digite o CPF para buscar">
+                    <div class="input-group-append">
+                        <button type="submit" class="btn btn-outline-secondary">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
         <table class="table table-bordered table-hover">
             <thead class="thead-light">
                 <tr>
@@ -33,51 +50,18 @@
                         <td>{{ $pessoa->altura }}</td>
                         <td>{{ $pessoa->peso }}</td>
                         <td>
-                            <button class="btn btn-danger btn-sm" data-toggle="modal" data-target="#deleteModal"
-                                data-id="{{ $pessoa->id }}">
-                                Excluir
-                            </button>
+                            <form action="{{ route('pessoas.destroy', $pessoa->id) }}" method="POST"
+                                style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Excluir
+                                </button>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
     </div>
-
 </div>
-
-<!-- Modal de Confirmação -->
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel"
-    aria-hidden="true">
-    <div class="modal-dialog" role="document">
-        <form id="deleteForm" method="POST">
-            @csrf
-            @method('DELETE')
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="deleteModalLabel">Confirmar Exclusão</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Fechar">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body">
-                    Tem certeza que deseja excluir esta pessoa?
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-danger">Excluir</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
-
-<!-- Script para atualizar a ação do form -->
-<script>
-    $('#deleteModal').on('show.bs.modal', function(event) {
-        var button = $(event.relatedTarget);
-        var pessoaId = button.data('id');
-        var form = $('#deleteForm');
-        form.attr('action', '/pessoas/' + pessoaId); // Ajuste conforme sua rota
-    });
-</script>

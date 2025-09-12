@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePessoaRequest;
 use App\Services\PessoaService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class PessoaController extends Controller
 {
@@ -14,17 +16,34 @@ class PessoaController extends Controller
         $this->service = $service;
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $pessoas = $this->service->buscar();
+        $cpf = $request->get('search');
+
+        $pessoas = $this->service->buscar($cpf);
 
         return view('dashboard', compact('pessoas'));
     }
 
     public function store(StorePessoaRequest $request)
     {
-        $this->service->store($request->validated());
+        try {
+            $this->service->store($request->validated());
+            return redirect()->back()->with('success', 'Pessoa cadastrada com sucesso!');
+        } catch (\Exception $e) {
+            Log::error('Erro ao cadastrar pessoa: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Falha ao cadastrar pessoa.');
+        }
+    }
 
-        return redirect()->back()->with('success', 'Pessoa cadastrada com sucesso!');
+    public function destroy($id)
+    {
+        try {
+            $this->service->delete($id);
+            return redirect()->back()->with('success', 'Pessoa excluída com sucesso!');
+        } catch (\Exception $e) {
+            Log::error('Erro ao excluir pessoa: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Falha ao excluir pessoa.');
+        }
     }
 }
