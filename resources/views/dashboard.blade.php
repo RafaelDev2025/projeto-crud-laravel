@@ -15,19 +15,19 @@
                         <div class="form-row">
                             <div class="form-group col-md-3">
                                 <label for="nome">Nome</label>
-                                <input type="text" name="nome" id="nome" value="{{ old('nome') }}" required
+                                <input type="text" name="nome" id="nome" value="{{ old('nome') }}"
                                     class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="idade">Idade</label>
-                                <input type="number" name="idade" id="idade" value="{{ old('idade') }}" required
+                                <input type="number" name="idade" id="idade" value="{{ old('idade') }}"
                                     class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="sexo">Sexo</label>
-                                <select name="sexo" id="sexo" required class="form-control">
+                                <select name="sexo" id="sexo" class="form-control">
                                     <option disabled {{ old('sexo') ? '' : 'selected' }}>Selecione</option>
                                     <option value="m" {{ old('sexo') == 'm' ? 'selected' : '' }}>Masculino</option>
                                     <option value="f" {{ old('sexo') == 'f' ? 'selected' : '' }}>Feminino</option>
@@ -36,13 +36,13 @@
 
                             <div class="form-group col-md-1">
                                 <label for="cidade">Cidade</label>
-                                <input type="text" name="cidade" id="cidade" value="{{ old('cidade') }}" required
+                                <input type="text" name="cidade" id="cidade" value="{{ old('cidade') }}"
                                     class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="estado">Estado</label>
-                                <select name="estado" id="estado" required class="form-control">
+                                <select name="estado" id="estado" class="form-control">
                                     <option disabled {{ old('estado') ? '' : 'selected' }}>Selecione</option>
                                     @foreach (['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'] as $uf)
                                         <option value="{{ $uf }}"
@@ -53,7 +53,7 @@
 
                             <div class="form-group col-md-1">
                                 <label for="cor">Cor</label>
-                                <select name="cor" id="cor" required class="form-control">
+                                <select name="cor" id="cor" class="form-control">
                                     <option disabled {{ old('cor') ? '' : 'selected' }}>Selecione</option>
                                     @foreach (['branco', 'preto', 'pardo', 'amarelo', 'indigena', 'outra'] as $cor)
                                         <option value="{{ $cor }}"
@@ -65,25 +65,25 @@
                             <div class="form-group col-md-1">
                                 <label for="cpf">CPF</label>
                                 <input type="text" name="cpf" id="cpf" value="{{ old('cpf') }}"
-                                    placeholder="000.000.000-00" required class="form-control">
+                                    placeholder="000.000.000-00" class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="rg">RG</label>
                                 <input type="text" name="rg" id="rg" value="{{ old('rg') }}"
-                                    placeholder="00.000.000-0" required class="form-control">
+                                    placeholder="00.000.000-0" class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="altura">Altura (m)</label>
                                 <input type="text" name="altura" id="altura" value="{{ old('altura') }}"
-                                    placeholder="1,75" required class="form-control">
+                                    placeholder="1,75" class="form-control">
                             </div>
 
                             <div class="form-group col-md-1">
                                 <label for="peso">Peso (kg)</label>
                                 <input type="text" name="peso" id="peso" value="{{ old('peso') }}"
-                                    placeholder="85" required class="form-control">
+                                    placeholder="85" class="form-control">
                             </div>
                         </div>
 
@@ -94,17 +94,18 @@
         </div>
         @if (session('success'))
             <div
-                class="alert-card alert alert-success fixed top-5 right-5 p-4 rounded shadow-lg transition-all duration-1000 opacity-100 text-center">
-                {{ session('success') }}
-                <button type="button" class="close" data-dismiss="alert" aria-label="Fechar">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                class="alert-card alert alert-success fixed inset-0 flex items-center justify-center
+               p-4 transition-all duration-1000 opacity-100 text-center z-50">
+                <div class="bg-green-600 text-black px-6 py-4 rounded-lg shadow-lg relative">
+                    {{ session('success') }}
+                </div>
             </div>
         @endif
         @if ($errors->any())
             <div
-                class="alert-card fixed top-5 right-5 flex items-center justify-center z-50 opacity-100 transition-all duration-1000">
-                <div class="bg-red-600 shadow-lg rounded-lg p-6 w-96 text-center border border-red-700">
+                class="alert-card fixed inset-0 flex items-center justify-center
+               z-50 opacity-100 transition-all duration-1000">
+                <div class="bg-red-600 shadow-lg rounded-lg p-6 w-96 text-center border border-red-700 relative">
                     <ul class="text-white font-semibold">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
