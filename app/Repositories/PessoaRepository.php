@@ -25,6 +25,14 @@ class PessoaRepository
         return Pessoa::create($data);
     }
 
+    public function updateById(int $id, array $data): Pessoa
+    {
+        $pessoa = Pessoa::findOrFail($id);
+        $pessoa->update($data);
+
+        return $pessoa;
+    }
+
     public function deleteById(int $id): bool
     {
         $pessoa = Pessoa::findOrFail($id);

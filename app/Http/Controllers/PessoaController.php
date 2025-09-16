@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePessoaRequest;
+use App\Http\Requests\UpdatePessoaRequest;
 use App\Services\PessoaService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -33,6 +34,17 @@ class PessoaController extends Controller
         } catch (\Exception $e) {
             Log::error('Erro ao cadastrar pessoa: ' . $e->getMessage());
             return redirect()->back()->with('error', 'Falha ao cadastrar pessoa.');
+        }
+    }
+
+    public function update(UpdatePessoaRequest $request, $id)
+    {
+        try {
+            $this->service->update($id, $request->validated());
+            return redirect()->back()->with('success', 'Pessoa atualizada com sucesso!');
+        } catch (\Exception $e) {
+            Log::error('Erro ao atualizar pessoa: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Falha ao atualizar pessoa.');
         }
     }
 

@@ -23,6 +23,11 @@ class PessoaService
         return $this->repository->create($data);
     }
 
+    public function update(int $id, array $data)
+    {
+        return $this->repository->updateById($id, $data);
+    }
+
     public function delete(int $id): void
     {
         $this->repository->deleteById($id);
