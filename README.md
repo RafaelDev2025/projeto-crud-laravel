@@ -1,4 +1,4 @@
-# 📌 Projeto de Registros - Laravel
+# 📌 Projeto CRUD - Laravel
 
 ## 📖 Descrição
 Este é um sistema de gerenciamento de pessoas desenvolvido em Laravel 10, projetado com foco em boas práticas de arquitetura e separação de responsabilidades.
@@ -10,7 +10,7 @@ O sistema é Multi-Tenant, garantindo que cada usuário tenha acesso apenas aos 
 ## 🚀 Funcionalidades
 - Cadastro seguro de usuários, com proteção de senha.
 
-- Cadastro, e exclusão de pessoas.
+- Cadastro, Edição e exclusão de pessoas.
 
 - Filtro de pessoas por CPF.
 
